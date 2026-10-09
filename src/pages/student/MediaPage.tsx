@@ -7,6 +7,7 @@ import { Newspaper, BookOpen, Download, X, Upload } from 'lucide-react';
 import { ManageableGrid, ManageableCardOverlay, DeleteConfirmModal } from '../../components/ManageableGrid';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { EmptyState } from '../../components/ui/EmptyState';
+import { getMediaUrl } from '../../utils/media';
 
 export const MediaPage: React.FC = () => {
   const { role } = useAuth();
@@ -190,7 +191,7 @@ export const MediaPage: React.FC = () => {
                 >
                   <div className="aspect-[3/4] bg-slate-800 relative overflow-hidden">
                     {item.cover_image_url ? (
-                      <img src={import.meta.env.VITE_API_BASE_URL?.replace('/api', '') + item.cover_image_url} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <img src={getMediaUrl(item.cover_image_url)} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900">
                         <Newspaper className="w-16 h-16 text-slate-700" />
@@ -208,7 +209,7 @@ export const MediaPage: React.FC = () => {
                   </div>
 
                   <a
-                    href={import.meta.env.VITE_API_BASE_URL?.replace('/api', '') + item.file_url}
+                    href={getMediaUrl(item.file_url)}
                     target="_blank"
                     rel="noreferrer"
                     download

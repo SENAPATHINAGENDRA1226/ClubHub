@@ -19,6 +19,7 @@ import {
   ManageableCardOverlay,
   DeleteConfirmModal
 } from '../../components/ManageableGrid';
+import { getMediaUrl } from '../../utils/media';
 
 interface CommitteeMember {
   id: string;
@@ -298,7 +299,7 @@ export const ManageCommitteesPage: React.FC = () => {
                 <div className="flex items-center gap-4 mb-4">
                   <div className="w-14 h-14 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center text-sky-400 font-black text-xl overflow-hidden shrink-0 shadow-inner">
                     {comm.logo_url ? (
-                      <img src={comm.logo_url} alt={comm.name} className="w-full h-full object-cover" />
+                      <img src={getMediaUrl(comm.logo_url)} alt={comm.name} className="w-full h-full object-cover" />
                     ) : (
                       comm.code
                     )}

@@ -15,6 +15,7 @@ import { useAuth } from '../../context/AuthContext';
 import toast from 'react-hot-toast';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { EmptyState } from '../../components/ui/EmptyState';
+import { getMediaUrl } from '../../utils/media';
 
 
 interface ClubProfile {
@@ -299,7 +300,7 @@ export const AdminSettingsPage: React.FC = () => {
                       <div className="flex items-center gap-4">
                         <div className="w-16 h-16 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center overflow-hidden">
                           {profile.logo_url ? (
-                            <img src={profile.logo_url} alt="Logo" className="w-full h-full object-cover" />
+                            <img src={getMediaUrl(profile.logo_url)} alt="Logo" className="w-full h-full object-cover" />
                           ) : (
                             <Globe className="w-6 h-6 text-slate-600" />
                           )}

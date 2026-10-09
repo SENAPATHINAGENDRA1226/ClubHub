@@ -4,6 +4,7 @@ import api from '../../services/api';
 import toast from 'react-hot-toast';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { DeleteConfirmModal } from '../../components/ManageableGrid';
+import { getMediaUrl } from '../../utils/media';
 
 interface MediaItem {
   id: string;
@@ -193,7 +194,7 @@ export const ManageMediaPage: React.FC = () => {
                       <div className="flex items-center gap-3">
                         <div className="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 overflow-hidden shrink-0 flex items-center justify-center">
                           {item.cover_image_url ? (
-                            <img src={item.cover_image_url} alt={item.title} className="w-full h-full object-cover" />
+                            <img src={getMediaUrl(item.cover_image_url)} alt={item.title} className="w-full h-full object-cover" />
                           ) : (
                             <ImageIcon className="w-5 h-5 text-slate-500" />
                           )}
@@ -201,7 +202,7 @@ export const ManageMediaPage: React.FC = () => {
                         <div>
                           <div className="font-bold text-white group-hover:text-sky-400 transition-colors">{item.title}</div>
                           <a
-                            href={item.file_url}
+                            href={getMediaUrl(item.file_url)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-xs text-sky-400 hover:underline flex items-center gap-1 mt-0.5"

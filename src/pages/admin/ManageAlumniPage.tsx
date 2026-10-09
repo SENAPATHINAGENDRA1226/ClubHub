@@ -3,6 +3,7 @@ import { GraduationCap, CheckCircle, Link as LinkIcon, Loader2 } from 'lucide-re
 import api from '../../services/api';
 import toast from 'react-hot-toast';
 import { Skeleton } from '../../components/ui/Skeleton';
+import { getMediaUrl } from '../../utils/media';
 
 export const ManageAlumniPage: React.FC = () => {
   const [alumni, setAlumni] = useState<any[]>([]);
@@ -128,7 +129,7 @@ export const ManageAlumniPage: React.FC = () => {
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 overflow-hidden shrink-0">
                           {a.photo_url ? (
-                            <img src={a.photo_url} alt={a.full_name} className="w-full h-full object-cover" />
+                            <img src={getMediaUrl(a.photo_url)} alt={a.full_name} className="w-full h-full object-cover" />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center text-slate-400 font-bold">{a.full_name.charAt(0)}</div>
                           )}

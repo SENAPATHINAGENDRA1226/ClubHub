@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ManageableGrid, ManageableCardOverlay, DeleteConfirmModal } from '../../components/ManageableGrid';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { EmptyState } from '../../components/ui/EmptyState';
+import { getMediaUrl } from '../../utils/media';
 
 export interface Resource {
   id: string;
@@ -342,7 +343,7 @@ export const ResourcesPage: React.FC = () => {
                   {/* Card Cover Image */}
                   <div className="relative h-44 w-full overflow-hidden bg-slate-950">
                     <img
-                      src={resource.image_url || 'https://images.unsplash.com/photo-1516116211227-bbc13c73335c?auto=format&fit=crop&w=800&q=80'}
+                      src={getMediaUrl(resource.image_url) || 'https://images.unsplash.com/photo-1516116211227-bbc13c73335c?auto=format&fit=crop&w=800&q=80'}
                       alt={resource.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       onError={(e) => {
@@ -473,7 +474,7 @@ export const ResourcesPage: React.FC = () => {
                   />
                   {formData.image_url && (
                     <div className="w-12 h-12 rounded-xl overflow-hidden border border-slate-700 shrink-0">
-                      <img src={formData.image_url} alt="Preview" className="w-full h-full object-cover" />
+                      <img src={getMediaUrl(formData.image_url)} alt="Preview" className="w-full h-full object-cover" />
                     </div>
                   )}
                 </div>
