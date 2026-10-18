@@ -328,17 +328,6 @@ export const ManageEventsPage: React.FC = () => {
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    openEditModal(event);
-                  }}
-                  className="p-2 rounded-xl bg-slate-900/90 hover:bg-sky-600 text-slate-200 hover:text-white border border-slate-700 shadow-xl transition-all"
-                  title="Edit Event"
-                >
-                  <Edit2 className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
                     setDeletingId(event.id);
                   }}
                   className="p-2 rounded-xl bg-slate-900/90 hover:bg-rose-600 text-rose-400 hover:text-white border border-slate-700 shadow-xl transition-all"
