@@ -321,6 +321,21 @@ export const ManageEventsPage: React.FC = () => {
               animate={{ opacity: 1, scale: 1 }}
               className="group relative bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl hover:border-slate-700 transition-all flex flex-col justify-between"
             >
+              {/* Top Action Overlay (Always on top with z-30) */}
+              <div className="absolute top-3 right-3 flex items-center gap-2 z-30">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openEditModal(event);
+                  }}
+                  className="p-2 rounded-xl bg-slate-900/90 hover:bg-sky-600 text-slate-200 hover:text-white border border-slate-700 shadow-xl transition-all"
+                  title="Edit Event"
+                >
+                  <Edit2 className="w-4 h-4" />
+                </button>
+
+              </div>
 
               {/* Event Image Poster / Banner - Free Size (Zero Cropping) */}
               <div
@@ -354,8 +369,8 @@ export const ManageEventsPage: React.FC = () => {
                 )}
                 <div className="absolute top-3 left-3 z-20 flex gap-2">
                   <span className={`px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${event.category === 'upcoming' ? 'bg-sky-500/80 text-white' :
-                      event.category === 'current' ? 'bg-emerald-500/80 text-white animate-pulse' :
-                        'bg-slate-700/80 text-slate-300'
+                    event.category === 'current' ? 'bg-emerald-500/80 text-white animate-pulse' :
+                      'bg-slate-700/80 text-slate-300'
                     }`}>
                     {event.category}
                   </span>
