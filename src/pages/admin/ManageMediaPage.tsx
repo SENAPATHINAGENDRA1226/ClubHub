@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Image as ImageIcon, Plus, Trash2, ExternalLink, Calendar, Search, Filter, Loader2 } from 'lucide-react';
+import { Image as ImageIcon, Plus, Trash2, ExternalLink, Calendar, Search, Filter, Loader2, Upload } from 'lucide-react';
 import api from '../../services/api';
 import toast from 'react-hot-toast';
 import { Skeleton } from '../../components/ui/Skeleton';
@@ -25,6 +25,8 @@ export const ManageMediaPage: React.FC = () => {
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isUploadingFile, setIsUploadingFile] = useState(false);
+  const [isUploadingCover, setIsUploadingCover] = useState(false);
   const [formData, setFormData] = useState({
     title: '',
     type: 'newsletter' as 'newsletter' | 'magazine',
@@ -32,6 +34,44 @@ export const ManageMediaPage: React.FC = () => {
     cover_image_url: '',
     published_date: new Date().toISOString().split('T')[0],
   });
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setIsUploadingFile(true);
+    try {
+      const data = new FormData();
+      data.append('file', file);
+      const res = await api.post('/media/upload', data, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      setFormData(prev => ({ ...prev, file_url: res.data.file_url }));
+      toast.success('Document uploaded successfully');
+    } catch (err: any) {
+      toast.error('Failed to upload file');
+    } finally {
+      setIsUploadingFile(false);
+    }
+  };
+
+  const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setIsUploadingCover(true);
+    try {
+      const data = new FormData();
+      data.append('file', file);
+      const res = await api.post('/media/upload', data, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      setFormData(prev => ({ ...prev, cover_image_url: res.data.file_url }));
+      toast.success('Cover image uploaded successfully');
+    } catch (err: any) {
+      toast.error('Failed to upload cover');
+    } finally {
+      setIsUploadingCover(false);
+    }
+  };
 
   // Delete State
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -287,26 +327,45 @@ export const ManageMediaPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Document / PDF File URL *</label>
-                <input
-                  type="url"
-                  required
-                  value={formData.file_url}
-                  onChange={(e) => setFormData({ ...formData, file_url: e.target.value })}
-                  placeholder="https://..."
-                  className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-sky-500"
-                />
+                <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Document / PDF File *</label>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    required
+                    value={formData.file_url}
+                    onChange={(e) => setFormData({ ...formData, file_url: e.target.value })}
+                    placeholder="Upload a PDF file or paste a URL"
+                    className="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-sky-500"
+                  />
+                  <label className="flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer text-xs font-bold transition-colors shrink-0">
+                    {isUploadingFile ? <Loader2 className="w-4 h-4 animate-spin text-sky-400" /> : <Upload className="w-4 h-4 text-sky-400" />}
+                    <span>Upload PDF</span>
+                    <input type="file" accept=".pdf,application/pdf" onChange={handleFileUpload} className="hidden" disabled={isUploadingFile} />
+                  </label>
+                </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Cover Image URL (Optional)</label>
-                <input
-                  type="url"
-                  value={formData.cover_image_url}
-                  onChange={(e) => setFormData({ ...formData, cover_image_url: e.target.value })}
-                  placeholder="https://..."
-                  className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-sky-500"
-                />
+                <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Cover Image (Optional)</label>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={formData.cover_image_url}
+                    onChange={(e) => setFormData({ ...formData, cover_image_url: e.target.value })}
+                    placeholder="Upload image or paste URL"
+                    className="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-sky-500"
+                  />
+                  <label className="flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer text-xs font-bold transition-colors shrink-0">
+                    {isUploadingCover ? <Loader2 className="w-4 h-4 animate-spin text-sky-400" /> : <Upload className="w-4 h-4 text-sky-400" />}
+                    <span>Upload Image</span>
+                    <input type="file" accept="image/*" onChange={handleCoverUpload} className="hidden" disabled={isUploadingCover} />
+                  </label>
+                </div>
+                {formData.cover_image_url && (
+                  <div className="mt-2 w-16 h-16 rounded-xl border border-slate-700 overflow-hidden bg-slate-900">
+                    <img src={getMediaUrl(formData.cover_image_url)} alt="Cover preview" className="w-full h-full object-cover" />
+                  </div>
+                )}
               </div>
 
               <div className="flex justify-end gap-3 pt-4 border-t border-slate-800">
