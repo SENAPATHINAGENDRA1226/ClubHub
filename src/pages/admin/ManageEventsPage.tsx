@@ -277,9 +277,8 @@ export const ManageEventsPage: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition-all ${
-                  selectedCategory === cat ? 'bg-sky-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
-                }`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition-all ${selectedCategory === cat ? 'bg-sky-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
+                  }`}
               >
                 {cat}
               </button>
@@ -322,26 +321,11 @@ export const ManageEventsPage: React.FC = () => {
               animate={{ opacity: 1, scale: 1 }}
               className="group relative bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl hover:border-slate-700 transition-all flex flex-col justify-between"
             >
-              {/* Top Action Overlay (Always on top with z-30) */}
-              <div className="absolute top-3 right-3 flex items-center gap-2 z-30">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setDeletingId(event.id);
-                  }}
-                  className="p-2 rounded-xl bg-slate-900/90 hover:bg-rose-600 text-rose-400 hover:text-white border border-slate-700 shadow-xl transition-all"
-                  title="Delete Event"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              </div>
 
               {/* Event Image Poster / Banner - Free Size (Zero Cropping) */}
               <div
-                className={`relative bg-slate-950 overflow-hidden flex items-center justify-center border-b border-slate-800 ${
-                  event.banner_image_url ? 'min-h-[200px] max-h-[460px]' : 'h-40'
-                }`}
+                className={`relative bg-slate-950 overflow-hidden flex items-center justify-center border-b border-slate-800 ${event.banner_image_url ? 'min-h-[200px] max-h-[460px]' : 'h-40'
+                  }`}
               >
                 {event.banner_image_url ? (
                   <>
@@ -369,11 +353,10 @@ export const ManageEventsPage: React.FC = () => {
                   </div>
                 )}
                 <div className="absolute top-3 left-3 z-20 flex gap-2">
-                  <span className={`px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
-                    event.category === 'upcoming' ? 'bg-sky-500/80 text-white' :
-                    event.category === 'current' ? 'bg-emerald-500/80 text-white animate-pulse' :
-                    'bg-slate-700/80 text-slate-300'
-                  }`}>
+                  <span className={`px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${event.category === 'upcoming' ? 'bg-sky-500/80 text-white' :
+                      event.category === 'current' ? 'bg-emerald-500/80 text-white animate-pulse' :
+                        'bg-slate-700/80 text-slate-300'
+                    }`}>
                     {event.category}
                   </span>
                   {!event.is_active && (
