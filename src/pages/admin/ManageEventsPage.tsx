@@ -191,8 +191,8 @@ export const ManageEventsPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.title || !formData.event_date || !formData.location) {
-      toast.error('Please fill in required fields (Title, Date, Location)');
+    if (!formData.title || formData.description.trim().length < 5 || !formData.event_date || !formData.location || !formData.registration_deadline) {
+      toast.error('Please enter a title, a description of at least 5 characters, a date, a location, and a registration deadline');
       return;
     }
 
@@ -466,14 +466,14 @@ export const ManageEventsPage: React.FC = () => {
       {/* Add / Edit Modal */}
       <AnimatePresence>
         {isModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+          <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-slate-900 border border-slate-800 p-8 rounded-3xl max-w-2xl w-full shadow-2xl my-8 relative"
+              className="bg-slate-900 border border-slate-800 p-6 sm:p-8 rounded-3xl max-w-2xl w-full max-h-[calc(100vh-2rem)] shadow-2xl my-0 sm:my-8 relative flex flex-col overflow-hidden"
             >
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center justify-between mb-6 shrink-0">
                 <h2 className="text-2xl font-black text-white">
                   {editingEvent ? 'Edit Event' : 'Create New Event'}
                 </h2>
@@ -482,7 +482,8 @@ export const ManageEventsPage: React.FC = () => {
                 </button>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
+                <div className="min-h-0 flex-1 overflow-y-auto space-y-5 pr-1 custom-scrollbar">
                 <div>
                   <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Event Title *</label>
                   <input
@@ -496,9 +497,11 @@ export const ManageEventsPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Description</label>
+                  <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Description *</label>
                   <textarea
                     rows={3}
+                    required
+                    minLength={5}
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     placeholder="Provide event details..."
@@ -546,9 +549,10 @@ export const ManageEventsPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Registration Deadline</label>
+                    <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Registration Deadline *</label>
                     <input
                       type="datetime-local"
+                      required
                       value={formData.registration_deadline}
                       onChange={(e) => setFormData({ ...formData, registration_deadline: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-sky-500"
@@ -673,8 +677,9 @@ export const ManageEventsPage: React.FC = () => {
                   />
                   <label htmlFor="is_active" className="text-sm font-semibold text-slate-300">Publish Immediately (Is Active)</label>
                 </div>
+                </div>
 
-                <div className="flex justify-end gap-3 pt-4 border-t border-slate-800">
+                <div className="flex justify-end gap-3 pt-4 mt-4 border-t border-slate-800 shrink-0">
                   <button
                     type="button"
                     onClick={() => setIsModalOpen(false)}
